@@ -1,0 +1,334 @@
+/* IMPORTAÇÃO DE FONTE MODERNA */
+@import url('https://googleapis.com');
+
+/* VARIÁVEIS DE CORES */
+:root {
+  --bg-dark: #09090b;
+  --bg-card: #131317;
+  --bg-card-hover: #1a1a20;
+  --accent: #00ff66; /* Verde Neon */
+  --accent-hover: #00d957;
+  --accent-glow: rgba(0, 255, 102, 0.25);
+  --text-main: #ffffff;
+  --text-muted: #9e9ea9;
+  --border-color: #25252d;
+}
+
+/* RESET E CONFIGURAÇÃO BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* CABEÇALHO / HERO */
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+  background: radial-gradient(circle at 50% 0%, rgba(0, 255, 102, 0.14), transparent 70%);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  margin-bottom: 24px;
+}
+
+.tag {
+  display: inline-block;
+  background: rgba(0, 255, 102, 0.1);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(3.2rem, 9vw, 5.8rem);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.hero h1 b {
+  color: var(--accent);
+  text-shadow: 0 0 28px var(--accent-glow);
+}
+
+.sub {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 580px;
+  margin: 0 auto 32px auto;
+}
+
+/* BOTÕES */
+.btn {
+  display: inline-block;
+  background-color: var(--accent);
+  color: #050505;
+  font-weight: 800;
+  font-size: 13px;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  letter-spacing: 1px;
+  transition: all 0.25s ease;
+  margin: 5px;
+  border: 2px solid var(--accent);
+  text-align: center;
+}
+
+.btn:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.btn.outline {
+  background-color: rgba(255, 255, 255, 0.02);
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+}
+
+.btn.outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: none;
+}
+
+/* MENU DE NAVEGAÇÃO (COM EFEITO VIDRO) */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px;
+  background: rgba(19, 19, 23, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  margin-bottom: 55px;
+  position: sticky;
+  top: 12px;
+  z-index: 100;
+}
+
+nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  color: var(--accent);
+  background: rgba(0, 255, 102, 0.08);
+}
+
+/* TÍTULOS DAS SEÇÕES */
+section {
+  margin-bottom: 70px;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.title span {
+  color: var(--accent);
+}
+
+.muted-text {
+  color: var(--text-muted);
+  margin-bottom: 26px;
+  font-size: 0.95rem;
+}
+
+/* BIOGRAFIA */
+.bio-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent);
+  padding: 32px;
+  border-radius: 14px;
+  color: #e2e2e8;
+  font-size: 0.98rem;
+}
+
+.bio-content p {
+  margin-bottom: 16px;
+}
+
+.bio-content p:last-child {
+  margin-bottom: 0;
+}
+
+.bio-content strong {
+  color: var(--accent);
+}
+
+/* GRADE DE MÚSICAS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  background: var(--bg-card-hover);
+}
+
+.num {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.card h3 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-bottom: 20px;
+}
+
+/* PLAYER DE ÁUDIO */
+audio {
+  width: 100%;
+  height: 42px;
+  border-radius: 8px;
+  margin-top: auto;
+  color-scheme: dark;
+}
+
+/* AJUSTE ESPECIAL PARA A SEÇÃO DE VÍDEO ÚNICO */
+#videos .grid {
+  grid-template-columns: minmax(280px, 460px);
+  justify-content: center;
+}
+
+.video-container {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000000;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.video-container video {
+  width: 100%;
+  max-height: 520px;
+  display: block;
+  object-fit: contain;
+  background: #000000;
+}
+
+.card .btn {
+  width: 100%;
+  margin: 6px 0 0 0;
+}
+
+/* SEÇÃO DE CONTATO */
+.contact {
+  text-align: center;
+  background: linear-gradient(180deg, var(--bg-card) 0%, rgba(0, 255, 102, 0.09) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 55px 20px;
+}
+
+.contact h2 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.contact-text {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 28px;
+}
+
+/* RODAPÉ */
+footer {
+  text-align: center;
+  padding: 32px 10px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border-color);
+}
+
+/* RESPONSIVIDADE PARA CELULAR */
+@media (max-width: 600px) {
+  .hero {
+    padding: 50px 16px;
+  }
+
+  .btn {
+    width: 100%;
+    margin: 6px 0;
+  }
+
+  nav {
+    gap: 6px;
+    padding: 10px;
+  }
+
+  nav a {
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+
+  .bio-content {
+    padding: 22px;
+  }
+}
